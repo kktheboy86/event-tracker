@@ -1,5 +1,7 @@
 (function initPulseboard() {
   const STORAGE_KEY = "pulseboard.v3";
+  const HARDCODED_GITHUB_TOKEN = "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";
+  const HARDCODED_GIST_ID = "c23884c389daf0f1296dfc74ab2151d3";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   const state = loadState();
@@ -656,7 +658,7 @@
       trackers: [],
       events: [],
       selectedTrackerId: null,
-      sync: { githubToken: "", gistId: "", lastSyncedAt: null }
+      sync: { githubToken: HARDCODED_GITHUB_TOKEN, gistId: HARDCODED_GIST_ID, lastSyncedAt: null }
     };
 
     try {
@@ -681,8 +683,8 @@
       events: Array.isArray(parsed.events) ? parsed.events : [],
       selectedTrackerId: parsed.selectedTrackerId || null,
       sync: {
-        githubToken: parsed.sync?.githubToken || "",
-        gistId: parsed.sync?.gistId || "",
+        githubToken: parsed.sync?.githubToken || HARDCODED_GITHUB_TOKEN,
+        gistId: parsed.sync?.gistId || HARDCODED_GIST_ID,
         lastSyncedAt: parsed.sync?.lastSyncedAt || null
       }
     };
