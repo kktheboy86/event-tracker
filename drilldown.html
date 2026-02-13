@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Down</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav id="topNav" class="card topbar"></nav>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h2>Deep Down Tracker View</h2>
+          <select id="trackerSelect"></select>
+        </div>
+        <div id="drillTiles" class="summary-grid"></div>
+        <h3>Tracker Monthly Trend (last 12)</h3>
+        <canvas id="trackerMonthCanvas"></canvas>
+      </section>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h3>Extended Trends</h3>
+          <p class="muted">Additional tracker-level insights</p>
+        </div>
+        <div class="chart-grid-2">
+          <article>
+            <h3>Weekly Trend (last 16)</h3>
+            <canvas id="trackerWeekCanvas"></canvas>
+          </article>
+          <article>
+            <h3>Daily Activity (last 30 days)</h3>
+            <canvas id="trackerDailyCanvas"></canvas>
+          </article>
+        </div>
+        <div class="chart-grid-2">
+          <article>
+            <h3>Quarterly Trend (last 12)</h3>
+            <canvas id="trackerQuarterCanvas"></canvas>
+          </article>
+          <article>
+            <h3>Yearly Trend (last 8)</h3>
+            <canvas id="trackerYearCanvas"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h3>Log Event</h3>
+          <p class="muted">Timestamp + note</p>
+        </div>
+        <form id="eventForm" class="form-grid">
+          <label>
+            Count
+            <input id="count" type="number" min="1" value="1" required />
+          </label>
+          <label>
+            Timestamp
+            <input id="time" type="datetime-local" required />
+          </label>
+          <label class="wide">
+            Note
+            <input id="note" maxlength="140" placeholder="Optional note" />
+          </label>
+          <button class="primary-btn" type="submit">Save Event</button>
+        </form>
+      </section>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h3>Recent Events (Selected Tracker)</h3>
+          <p class="muted">Latest 50</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Count</th>
+                <th>Note</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="eventTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app-core.js"></script>
+    <script src="ui-common.js"></script>
+    <script src="drilldown.js"></script>
+  </body>
+</html>

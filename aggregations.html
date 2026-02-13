@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detailed Aggregations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav id="topNav" class="card topbar"></nav>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h2>Detailed Aggregations</h2>
+          <p class="muted">All trackers combined</p>
+        </div>
+        <div id="summaryTiles" class="summary-grid"></div>
+      </section>
+
+      <section class="card chart-grid-3">
+        <article>
+          <h3>Monthly (last 12)</h3>
+          <canvas id="monthCanvas"></canvas>
+        </article>
+        <article>
+          <h3>Quarterly (last 12)</h3>
+          <canvas id="quarterCanvas"></canvas>
+        </article>
+        <article>
+          <h3>Yearly (last 8)</h3>
+          <canvas id="yearCanvas"></canvas>
+        </article>
+      </section>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h2>Detailed Period Table</h2>
+          <p class="muted">Month, quarter, year side by side</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Label</th>
+                <th>Total</th>
+                <th>Top Tracker</th>
+              </tr>
+            </thead>
+            <tbody id="periodTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app-core.js"></script>
+    <script src="ui-common.js"></script>
+    <script src="aggregations.js"></script>
+  </body>
+</html>

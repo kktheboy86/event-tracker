@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav id="topNav" class="card topbar"></nav>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h2>Create Tracker</h2>
+          <p class="muted">Custom weekly goal and trophy rules</p>
+        </div>
+        <form id="trackerForm" class="form-grid">
+          <label>
+            Name
+            <input id="name" required maxlength="40" placeholder="Reading, Calls, Pushups" />
+          </label>
+          <label>
+            Emoji
+            <input id="emoji" maxlength="2" value="✨" />
+          </label>
+          <label>
+            Weekly Goal
+            <input id="weekly" type="number" min="1" value="10" required />
+          </label>
+          <label>
+            Monthly Trophy
+            <input id="monthly" type="number" min="1" value="80" required />
+          </label>
+          <label>
+            Quarterly Trophy
+            <input id="quarterly" type="number" min="1" value="250" required />
+          </label>
+          <label>
+            Yearly Trophy
+            <input id="yearly" type="number" min="1" value="1000" required />
+          </label>
+          <button type="submit" class="primary-btn">Add Tracker</button>
+        </form>
+      </section>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h2>All Trackers</h2>
+          <p id="trackerCount" class="muted"></p>
+        </div>
+        <div id="trackerList" class="tracker-list"></div>
+      </section>
+    </main>
+
+    <script src="app-core.js"></script>
+    <script src="ui-common.js"></script>
+    <script src="trackers.js"></script>
+  </body>
+</html>

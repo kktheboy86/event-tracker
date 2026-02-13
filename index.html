@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulseboard Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="card hero">
+        <p class="eyebrow">Home Dashboard</p>
+        <h1>Pulseboard</h1>
+      </header>
+
+      <section class="card">
+        <div id="sectionButtons" class="section-button-row"></div>
+      </section>
+
+      <section class="home-main-grid">
+        <article class="card page-grid">
+          <div class="section-head trend-head">
+            <h2>Trend</h2>
+            <div class="trend-actions">
+              <div class="trend-select-row">
+                <select id="homeTrackerSelect"></select>
+                <select id="homeIntervalSelect">
+                  <option value="week" selected>Weekly</option>
+                  <option value="month">Monthly</option>
+                  <option value="quarter">Quarterly</option>
+                  <option value="year">Yearly</option>
+                </select>
+                <button id="homeCsvBtn" class="secondary-btn" type="button">CSV</button>
+              </div>
+            </div>
+          </div>
+          <div>
+          <canvas id="trendCanvas"></canvas>
+          <p id="weeklyMeta" class="muted"></p>
+          </div>
+        </article>
+
+        <article class="card page-grid">
+          <div class="section-head">
+            <h2>Add New Event</h2>
+          </div>
+          <form id="quickEventForm" class="form-grid home-event-form">
+            <label>
+              Tracker
+              <select id="quickEventTracker"></select>
+            </label>
+            <label>
+              Count
+              <input id="quickEventCount" type="number" min="1" value="1" required />
+            </label>
+            <label>
+              Timestamp
+              <input id="quickEventTime" type="datetime-local" required />
+            </label>
+            <label>
+              Note
+              <input id="quickEventNote" maxlength="140" placeholder="Optional note" />
+            </label>
+            <button class="primary-btn" type="submit">Save Event</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="card page-grid">
+        <div class="section-head">
+          <h2>Trophies</h2>
+          <p class="muted">All categories and time intervals</p>
+        </div>
+        <div id="homeTrophyEarns" class="trophy-earn-grid"></div>
+      </section>
+    </main>
+
+    <script src="app-core.js"></script>
+    <script src="ui-common.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
